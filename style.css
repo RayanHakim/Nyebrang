@@ -1,0 +1,89 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    user-select: none; -webkit-user-select: none;
+}
+
+body {
+    background-color: #0f172a; /* Biru malam gelap */
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+canvas {
+    display: block; width: 100vw; height: 100vh;
+}
+
+#ui-layer {
+    position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: none;
+}
+
+.score-board {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 12px 30px;
+    font-size: 1.5rem; font-weight: 900;
+    border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    letter-spacing: 2px;
+}
+
+/* Layar Menu (Start & Game Over) */
+.menu-screen {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle, rgba(15,23,42,0.8) 0%, rgba(15,23,42,0.95) 100%);
+    backdrop-filter: blur(5px);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 20; color: white; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.menu-screen.active {
+    opacity: 1; pointer-events: auto;
+}
+
+.game-title {
+    font-size: 4rem; color: #38bdf8;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5), 0 5px 0 #0284c7;
+    margin-bottom: 10px; font-weight: 900; letter-spacing: 3px;
+}
+
+.menu-screen h1 { font-size: 3.5rem; color: #f43f5e; text-shadow: 0 5px 0 #be123c; margin-bottom: 10px; }
+.menu-screen p { font-size: 1.2rem; margin-bottom: 30px; color: #cbd5e1; }
+.stats { font-size: 1.5rem !important; font-weight: bold; color: #facc15 !important; }
+
+.action-btn {
+    padding: 15px 40px; font-size: 1.3rem; font-weight: bold;
+    color: white; background: #10b981; border: none;
+    border-radius: 50px; cursor: pointer;
+    box-shadow: 0 6px #047857, 0 15px 25px rgba(16, 185, 129, 0.4);
+    transition: all 0.1s; text-transform: uppercase; letter-spacing: 1px;
+}
+
+.action-btn:active {
+    transform: translateY(6px); box-shadow: 0 0 #047857, 0 5px 10px rgba(16, 185, 129, 0.4);
+}
+
+/* D-PAD Kontrol Mobile */
+#dpad {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: none; flex-direction: column; gap: 12px; z-index: 10;
+}
+
+.dpad-row { display: flex; justify-content: center; gap: 12px; }
+
+.btn {
+    width: 70px; height: 70px;
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+    font-size: 1.8rem; color: #fff; box-shadow: 0 6px rgba(0,0,0,0.5);
+    cursor: pointer; touch-action: manipulation;
+}
+
+.btn:active { transform: translateY(4px); box-shadow: 0 2px rgba(0,0,0,0.5); background: rgba(255, 255, 255, 0.3); }
+.empty { width: 70px; height: 70px; visibility: hidden; }
+
+/* Tampilkan D-Pad hanya di layar kecil */
+@media (max-width: 768px) { #dpad.active { display: flex; } }

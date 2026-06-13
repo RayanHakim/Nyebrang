@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nyebrang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ui-layer">
+        <div class="score-board">SKOR: <span id="score">0</span></div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="start-screen" class="menu-screen active">
+        <h1 class="game-title">NYEBRANG</h1>
+        <p>Awas mobil dan jangan tenggelam!</p>
+        <button class="action-btn" id="start-btn">Mulai Main</button>
+    </div>
+
+    <div id="game-over-screen" class="menu-screen">
+        <h1>YAH, GAGAL!</h1>
+        <p class="stats">Skor Akhir: <span id="final-score">0</span></p>
+        <button class="action-btn" id="retry-btn">Coba Lagi</button>
+    </div>
+
+    <div id="dpad">
+        <div class="dpad-row">
+            <div class="empty"></div>
+            <button class="btn" id="btn-up">▲</button>
+            <div class="empty"></div>
+        </div>
+        <div class="dpad-row">
+            <button class="btn" id="btn-left">◀</button>
+            <button class="btn" id="btn-down">▼</button>
+            <button class="btn" id="btn-right">▶</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
