@@ -1,4 +1,4 @@
-# 🐸 Nyebrang (Isometric Crossy Road Clone)
+# Nyebrang (Isometric Crossy Road Clone)
 
 **Nyebrang** adalah game berbasis web 2.5D dengan grafis *Isometric* murni yang terinspirasi dari mekanik game klasik *Crossy Road*. Game ini dibangun menggunakan **HTML5 Canvas**, **CSS murni**, dan **Vanilla JavaScript** tanpa menggunakan *asset* gambar atau *library* eksternal tambahan. Project ini dirancang sepenuhnya responsif agar dapat dimainkan dengan nyaman di layar laptop (keyboard) maupun HP/Tablet (layar sentuh).
 
